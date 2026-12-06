@@ -11,6 +11,7 @@ select {
   line-height: 1.5;
   text-align: start;
 }
+.benchmark-simple select { border-radius: 0; }
 .benchmark-simple select:focus-visible,
 .dashboard-page select:focus-visible {
   outline: 2px solid var(--accent);
@@ -95,6 +96,8 @@ select {
     overflow-wrap: anywhere;
     cursor: pointer;
   }
+  .benchmark-simple select::picker(select),
+  .benchmark-simple select option { border-radius: 0; }
   select option + option { margin-block-start: 2px; }
   select option:checked { background: var(--filter-selected); }
   select option:focus-visible { outline: 2px solid var(--muted); outline-offset: -2px; }

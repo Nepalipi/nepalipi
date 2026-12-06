@@ -1,7 +1,7 @@
 // Keep vertical stickiness outside the horizontal scroller so the browser can
 // pin the visible header during compositor scrolling. The original table owns
 // the accessible headers and determines the column widths.
-for (const table of document.querySelectorAll('.source-table, .word-grid')) {
+for (const table of document.querySelectorAll('.source-table')) {
   const scroller = table.parentElement;
   const wrapper = document.createElement('div');
   wrapper.className = 'sticky-table';
@@ -34,8 +34,6 @@ for (const table of document.querySelectorAll('.source-table, .word-grid')) {
     viewport.style.marginTop = (bounds.top - scrollBounds.top) + 'px';
     viewport.style.marginInline = scroller.clientLeft + 'px';
     viewport.style.height = bounds.height + 'px';
-    viewport.style.setProperty('--word-input', getComputedStyle(table).getPropertyValue('--word-input'));
-    table.style.setProperty('--header-height', bounds.height + 'px');
     mirror.style.width = table.getBoundingClientRect().width + 'px';
     widths.replaceChildren(...columnWidths.filter(Boolean).map(width => {
       const col = document.createElement('col');
@@ -63,4 +61,13 @@ for (const table of document.querySelectorAll('.source-table, .word-grid')) {
     const overlap = header.bottom + 8 - event.target.getBoundingClientRect().top;
     if (overlap > 0) window.scrollBy(0, -overlap);
   });
+}
+
+const wordScroller = document.getElementById('word-grid-scroll');
+const wordHead = wordScroller?.querySelector('thead');
+if (wordHead) {
+  // Keep keyboard focus clear of the native sticky headers inside the list.
+  new ResizeObserver(() => {
+    wordScroller.style.scrollPaddingTop = (wordHead.offsetHeight + 8) + 'px';
+  }).observe(wordHead);
 }

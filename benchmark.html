@@ -3,8 +3,24 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Compare Nepalipi with six external sources on words and long everyday sentences.">
+  <meta name="description" content="Compare Nepali transliteration tools on 4,092 public word inputs and 120 sentence scenarios. Explore first-suggestion accuracy, error rates, and example outputs.">
   <title>Nepalipi Benchmark</title>
+  <link rel="canonical" href="https://nepalipi.github.io/benchmark.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nepalipi">
+  <meta property="og:title" content="Nepalipi Benchmark">
+  <meta property="og:description" content="Compare Nepali transliteration tools on 4,092 public word inputs and 120 sentence scenarios. Explore first-suggestion accuracy, error rates, and example outputs.">
+  <meta property="og:url" content="https://nepalipi.github.io/benchmark.html">
+  <meta property="og:image" content="https://nepalipi.github.io/social/benchmark-v3.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nepalipi Benchmark first-suggestion accuracy on 4,092 public word inputs: Nepalipi 54.08%, Google Input Tools 34.31%, Quillpad 33.33%.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nepalipi Benchmark">
+  <meta name="twitter:description" content="Compare Nepali transliteration tools on 4,092 public word inputs and 120 sentence scenarios. Explore first-suggestion accuracy, error rates, and example outputs.">
+  <meta name="twitter:image" content="https://nepalipi.github.io/social/benchmark-v3.png">
+  <meta name="twitter:image:alt" content="Nepalipi Benchmark first-suggestion accuracy on 4,092 public word inputs: Nepalipi 54.08%, Google Input Tools 34.31%, Quillpad 33.33%.">
   <link rel="icon" href="/nepalipi/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/nepalipi/theme.css">
   <link rel="stylesheet" href="/nepalipi/benchmark/simple.css">
@@ -14,27 +30,38 @@
   <script type="module" src="/nepalipi/benchmark/sticky-headers.js"></script>
   <script type="module" src="/nepalipi/benchmark/theme.js"></script>
 </head>
-<body class="benchmark-simple" data-comparison="compact" data-kind="word">
+<body class="benchmark-simple" data-comparison="compact" data-results="preview" data-kind="word">
   <a class="skip-link" href="#scores-panel">Skip to results</a>
   <header class="simple-header">
-    <div class="header-start"><a class="simple-brand" href="/nepalipi/"><span class="brand-mark" lang="ne" aria-hidden="true">ने</span>nepalipi</a><nav aria-label="Benchmark navigation"><a href="/nepalipi/input-demo.html">Playground</a><a href="/nepalipi/benchmark.html" aria-current="page">Nepalipi Benchmark</a></nav></div>
-    <div class="header-actions"><div class="appearance" role="group" aria-label="Benchmark appearance"><button type="button" data-theme-choice="paper" aria-pressed="true">Light</button><button type="button" data-theme-choice="ink" aria-pressed="false">Dark</button></div><a class="playground-link" href="/nepalipi/input-demo.html">Try Nepalipi <span aria-hidden="true">↗</span></a></div>
+    <div class="header-start"><a class="simple-brand" href="/nepalipi/"><span class="brand-mark" lang="ne" aria-hidden="true">ने</span>nepalipi</a><nav aria-label="Benchmark navigation"><a href="/nepalipi/">Playground</a><a href="/nepalipi/benchmark.html" aria-current="page">Nepalipi Benchmark</a></nav></div>
+    <div class="header-actions"><div class="appearance" role="group" aria-label="Benchmark appearance"><button type="button" data-theme-choice="paper" aria-pressed="true">Light</button><button type="button" data-theme-choice="ink" aria-pressed="false">Dark</button></div><a class="playground-link" href="/nepalipi/">Try Nepalipi <span aria-hidden="true">↗</span></a></div>
   </header>
   <main>
-    <div class="page-heading"><div><h1>Nepalipi Benchmark</h1><p>Compare Nepali transliteration engines on the same inputs and references. <a href="/nepalipi/benchmark-guide.html">Run or submit a benchmark</a>.</p></div>
+    <div class="page-heading"><div><h1>Nepalipi Benchmark</h1><p>Compare Nepali transliteration engines on the same inputs and references.</p></div>
     </div>
-    <div class="comparison-toolbar">
-      <label><span>Test set</span><select id="comparison-set"><button type="button"><selectedcontent></selectedcontent></button></select></label>
+    <section id="scores-panel" aria-labelledby="scores-heading" tabindex="-1">
+    <div class="panel-heading"><h2 id="scores-heading">Aggregate scores</h2><span id="score-direction">Higher match rates are better</span></div>
+    <div class="comparison-toolbar" role="group" aria-label="Score filters" inert>
+      <label><span>Test set</span><select id="comparison-set"><button type="button"><selectedcontent></selectedcontent></button><option value="balanced-2000">Balanced public sample · 2000 words</option><option value="public-full">Public union: test + 7 validation names · 4092 words</option><option value="frequent-2000">Frequent-word corpus · 2000 words</option><option value="entities-2000">Named entities: test + 7 validation inputs · 2000 words</option><option value="long-sentences">Long everyday sentences · 120 sentences</option></select></label>
+      <label>Category<select id="comparison-category"><button type="button"><selectedcontent></selectedcontent></button><option value="all">Full test set</option></select></label>
       <label id="ranking-filter">Score ranking<select id="comparison-metric"><button type="button"><selectedcontent></selectedcontent></button><option value="first">First match</option><option value="withinThree">Within three</option><option value="withinFive">Within five</option><option value="cer">Character error</option></select></label>
       <label class="checkbox-label"><input id="comparison-history" type="checkbox"> Include older versions</label>
     </div>
     <p id="comparison-scope" hidden></p>
-    <section id="scores-panel" aria-labelledby="scores-heading" tabindex="-1">
-    <div class="panel-heading"><h2 id="scores-heading">Aggregate scores</h2><span id="score-direction">Higher match rates are better</span></div>
+    <p id="benchmark-status" class="benchmark-status" role="status" hidden></p>
     <div class="simple-source-scroll" tabindex="0" role="region" aria-label="Source scores, scroll for more metrics"><table class="source-table" aria-label="Word suggestion comparison">
-      <caption><span id="comparison-caption"></span> <span class="word-source"> · Word tests based on <a href="https://aclanthology.org/2023.findings-emnlp.4/">AI4Bharat’s Aksharantar Nepali test set</a>.<span id="public-word-sources" hidden> The full set contains 4,085 unique inputs from Aksharantar and seven additional Wikidata names.</span></span></caption>
-      <thead><tr><th scope="col" class="rank-heading">Rank</th><th scope="col">Engine</th><th scope="col">First match</th><th scope="col">Within three</th><th scope="col">Within five</th><th scope="col" class="error-heading">Character error ↓</th></tr></thead>
-      <tbody id="comparison-rows"></tbody>
+      <caption><span id="comparison-caption">2000 words · same inputs and references</span> <span class="word-source"> · Word tests based on <a href="https://aclanthology.org/2023.findings-emnlp.4/">AI4Bharat’s Aksharantar Nepali test set</a>.<span id="public-word-sources" hidden> The full set contains 4,085 unique inputs from Aksharantar and seven additional Wikidata names.</span></span></caption>
+      <thead><tr><th scope="col" class="rank-heading">Rank</th><th scope="col">Engine</th><th scope="col" aria-sort="descending">First match</th><th scope="col">Within three</th><th scope="col">Within five</th><th scope="col" class="error-heading">Character error ↓</th></tr></thead>
+      <!-- Default balanced sample from the frozen benchmark. Replaced when the interactive data is ready. -->
+      <tbody id="comparison-rows">
+        <tr data-source="current"><td class="source-rank">1</td><th scope="row"><strong>Nepalipi</strong><span>2.4.8</span><small><time datetime="2026-11-12T17:45:18.270Z">Observed 12 Nov 2026, 18:45 CET – 12 Nov 2026, 18:45 CET</time></small></th><td data-metric="first" class="ranked-metric"><strong>54.75%</strong><small>1095/2000 words</small></td><td data-metric="withinThree"><strong>68.10%</strong><small>1362/2000 words</small></td><td data-metric="withinFive"><strong>73.30%</strong><small>1466/2000 words</small></td><td data-metric="cer"><strong>13.50%</strong><small>First-output edits / characters</small></td></tr>
+        <tr data-source="google"><td class="source-rank">2</td><th scope="row"><strong>Google Input Tools</strong><span>Saved snapshot</span><small><time datetime="2026-11-12T00:19:55.806Z">Observed 12 Nov 2026, 01:19 CET – 12 Nov 2026, 18:57 CET</time></small></th><td data-metric="first" class="ranked-metric"><strong>34.25%</strong><small>685/2000 words</small></td><td data-metric="withinThree"><strong>47.10%</strong><small>942/2000 words</small></td><td data-metric="withinFive"><strong>50.75%</strong><small>1015/2000 words</small></td><td data-metric="cer"><strong>25.73%</strong><small>First-output edits / characters</small></td></tr>
+        <tr data-source="quillpad"><td class="source-rank">3</td><th scope="row"><strong>Quillpad</strong><span>Saved snapshot</span><small><time datetime="2026-11-12T16:42:08.132388+00:00">Observed 12 Nov 2026, 17:42 CET – 12 Nov 2026, 18:57 CET</time></small></th><td data-metric="first" class="ranked-metric"><strong>33.35%</strong><small>667/2000 words</small></td><td data-metric="withinThree"><strong>42.90%</strong><small>858/2000 words</small></td><td data-metric="withinFive"><strong>43.55%</strong><small>871/2000 words</small></td><td data-metric="cer"><strong>19.75%</strong><small>First-output edits / characters</small></td></tr>
+        <tr data-source="lekhika"><td class="source-rank">4</td><th scope="row"><strong>Lekhika</strong><span>0.2.0</span><small><time datetime="2026-11-12T17:45:17.465493+00:00">Observed 12 Nov 2026, 18:45 CET – 12 Nov 2026, 18:45 CET</time></small></th><td data-metric="first" class="ranked-metric"><strong>13.55%</strong><small>271/2000 words</small></td><td data-metric="withinThree"><strong>13.55%</strong><small>271/2000 words</small></td><td data-metric="withinFive"><strong>13.55%</strong><small>271/2000 words</small></td><td data-metric="cer"><strong>31.26%</strong><small>First-output edits / characters</small></td></tr>
+        <tr data-source="nepali-transliteration"><td class="source-rank">5</td><th scope="row"><strong>Nepali Transliteration</strong><span>0.1.1</span><small><time datetime="2026-11-12T17:45:17.599404+00:00">Observed 12 Nov 2026, 18:45 CET – 12 Nov 2026, 18:45 CET</time></small></th><td data-metric="first" class="ranked-metric"><strong>12.00%</strong><small>240/2000 words</small></td><td data-metric="withinThree"><strong>12.30%</strong><small>246/2000 words</small></td><td data-metric="withinFive"><strong>12.30%</strong><small>246/2000 words</small></td><td data-metric="cer"><strong>34.07%</strong><small>First-output edits / characters</small></td></tr>
+        <tr data-source="nepscript"><td class="source-rank">6</td><th scope="row"><strong>nepscript</strong><span>1.0.18</span><small><time datetime="2026-11-12T17:45:53.204Z">Observed 12 Nov 2026, 18:45 CET – 12 Nov 2026, 18:45 CET</time></small></th><td data-metric="first" class="ranked-metric"><strong>9.00%</strong><small>180/2000 words</small></td><td data-metric="withinThree"><strong>9.00%</strong><small>180/2000 words</small></td><td data-metric="withinFive"><strong>9.00%</strong><small>180/2000 words</small></td><td data-metric="cer"><strong>34.52%</strong><small>First-output edits / characters</small></td></tr>
+        <tr data-source="nepali-unicoder"><td class="source-rank">7</td><th scope="row"><strong>Nepali Unicoder</strong><span>0.2.1</span><small><time datetime="2026-11-12T17:45:18.461291+00:00">Observed 12 Nov 2026, 18:45 CET – 12 Nov 2026, 18:45 CET</time></small></th><td data-metric="first" class="ranked-metric"><strong>7.05%</strong><small>141/2000 words</small></td><td data-metric="withinThree"><strong>7.05%</strong><small>141/2000 words</small></td><td data-metric="withinFive"><strong>7.05%</strong><small>141/2000 words</small></td><td data-metric="cer"><strong>38.71%</strong><small>First-output edits / characters</small></td></tr>
+      </tbody>
     </table></div>
     <p id="comparison-summary" class="comparison-summary" role="status" aria-live="polite"></p>
     </section>
@@ -42,12 +69,20 @@
     <section id="words-panel" aria-labelledby="words">
       <div class="results-heading"><h2 id="words">Word by word</h2></div>
       <div class="word-controls"><label><span id="word-search-label">Find a word</span><input id="word-search" type="search" placeholder="Roman, Nepali or case ID" autocomplete="off" spellcheck="false"></label><p id="word-count" role="status" aria-live="polite"></p></div>
-      <p class="word-note" id="word-note">Recorded first suggestions. ✓ matches an expected spelling. Expand a cell for alternatives. Scroll → for more tools. Search filters these rows; scores stay unchanged.</p>
-      <div id="word-grid-scroll" class="word-grid-scroll" tabindex="0" role="region" aria-label="Word comparison, scroll horizontally for more tools">
+      <p class="word-note" id="word-note">✓ marks an expected spelling. Expand a cell for alternatives. Scroll inside the table for more rows and tools. Search filters the rows only.</p>
+      <div id="word-grid-scroll" class="word-grid-scroll" tabindex="0" role="region" aria-labelledby="words">
         <table class="word-grid"><caption class="sr-only">Roman input above the expected spelling, with tool columns ordered by benchmark rank</caption><thead id="word-grid-head"></thead><tbody id="word-grid-body"></tbody></table>
       </div>
       <p id="word-empty" class="word-empty" hidden>No words match this search.</p>
-      <nav id="word-pagination" class="word-pagination" aria-label="Sentence comparison pages" hidden><button id="word-previous" type="button">← Previous</button><span id="word-page"></span><button id="word-next" type="button">Next →</button></nav>
+      <nav id="word-pagination" class="word-pagination" aria-label="Comparison result pages" hidden><button id="word-previous" type="button">← Previous</button><span id="word-page"></span><button id="word-next" type="button">Next →</button></nav>
+    </section>
+    <section class="benchmark-invite" aria-labelledby="benchmark-invite-heading">
+      <h2 id="benchmark-invite-heading">Benchmark your own tool</h2>
+      <p>Run a Roman-to-Nepali tool on the same 4,092 word inputs and 120 sentences. The guide shows how to score predictions locally and share a reproducible result on GitHub.</p>
+      <div class="benchmark-invite-links">
+        <a href="/nepalipi/benchmark-guide.html">Run or submit a benchmark</a>
+        <a href="https://github.com/Nepalipi/transliteration-benchmark">Benchmark on GitHub ↗</a>
+      </div>
     </section>
     <details id="methods" class="source-method disclosure"><summary>Method &amp; downloads</summary><div>
       <p id="metric-explanation"><strong>First match:</strong> the first suggestion equals an expected spelling. <strong>Within three:</strong> an expected spelling appears in the first three suggestions. <strong>Within five:</strong> an expected spelling appears in the first five suggestions. Higher is better. Counts show matches / tested words.</p>
@@ -55,16 +90,11 @@
       <p id="comparison-independence"></p>
       <p>Renamed from Nepali Writer. Saved results and downloads retain their original engine names; the current engine is displayed as Nepalipi.</p>
       <p id="population-note">Every word set has at least 2,000 unique inputs. The four views overlap; their scores must not be pooled. Smaller authored checks remain in the detailed diagnostics.</p>
-      <div class="category-breakdown">
-        <label>Break down the test set<select id="comparison-category" aria-describedby="category-description"><button type="button"><selectedcontent></selectedcontent></button></select></label>
-        <a href="#scores-panel">View scores ↑</a>
-        <p id="category-description">Choose a group to update the scores, rankings, and examples above.</p>
-      </div>
       <ul id="source-dates"></ul>
       <div class="download-links"><a id="results-json" href="/nepalipi/benchmark/large-comparison-2.4.8-v2.json" download>Results · JSON</a><a id="scores-csv" href="/nepalipi/benchmark/large-comparison-2.4.8-v2.csv" download>Scores · CSV</a></div>
     </div></details>
-    <footer><a href="/nepalipi/benchmark-details.html">Sentence tests &amp; engine checks ↗</a><a href="/nepalipi/benchmark-history.html">Archive ↗</a><a href="https://github.com/Nepalipi/transliteration-benchmark">Benchmark on GitHub</a><a href="https://github.com/Nepalipi/nepalipi.github.io">Website on GitHub</a><a href="https://github.com/Nepalipi/nepalipi">SDK on GitHub</a></footer>
-    <noscript>Enable JavaScript to display the saved comparisons. The results are available as <a href="/nepalipi/benchmark/large-comparison-2.4.8-v2.csv">CSV</a>.</noscript>
+    <footer><a href="/nepalipi/benchmark-details.html">Sentence tests &amp; engine checks ↗</a><a href="/nepalipi/benchmark-history.html">Archive ↗</a><a href="https://github.com/Nepalipi/nepalipi.github.io">Website on GitHub</a><a href="https://github.com/Nepalipi/nepalipi">SDK on GitHub</a></footer>
+    <noscript>Enable JavaScript to change the test set and explore individual results. The results are available as <a href="/nepalipi/benchmark/large-comparison-2.4.8-v2.csv">CSV</a>.</noscript>
   </main>
 </body>
 </html>

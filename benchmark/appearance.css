@@ -95,7 +95,7 @@
   text-wrap: pretty;
 }
 
-.comparison-toolbar, .freshness {
+.freshness {
   padding: clamp(14px, 2vw, 22px);
   border: 4px solid transparent;
   border-radius: 20px;
@@ -107,8 +107,9 @@
 
 #scores-panel, #words-panel {
   border: 1px solid var(--line);
-  border-radius: 18px;
 }
+
+.benchmark-simple :is(.brand-mark, .playground-link, .appearance, .appearance button) { border-radius: 0; }
 
 @media (max-width: 600px) {
   :is(.simple-header, .dashboard-header) .appearance button {

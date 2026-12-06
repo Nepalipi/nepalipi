@@ -6,6 +6,7 @@ const make=(tag,text,className)=>{
   if(className)el.className=className;
   return el;
 };
+const wordPageSize=20;
 const sentencePageSize=10;
 let source,tools=[],rows=[],page=0,scope='',caseScope='';
 
@@ -35,11 +36,12 @@ function render(){
   if(!source)return;
   const query=$('word-search').value.trim().normalize('NFC').toLowerCase();
   const filtered=query?rows.filter(row=>row.search.includes(query)):rows;
-  const paginated=source.kind==='sentence';
-  const pages=paginated?Math.max(1,Math.ceil(filtered.length/sentencePageSize)):1;
+  const sentences=source.kind==='sentence';
+  const pageSize=sentences?sentencePageSize:wordPageSize;
+  const pages=Math.max(1,Math.ceil(filtered.length/pageSize));
   page=Math.min(page,pages-1);
-  const start=paginated?page*sentencePageSize:0;
-  const visible=paginated?filtered.slice(start,start+sentencePageSize):filtered;
+  const start=page*pageSize;
+  const visible=filtered.slice(start,start+pageSize);
   $('word-grid-body').replaceChildren(...visible.map(({c,index})=>{
     const tr=make('tr');tr.dataset.caseId=c.id;
     const word=make('th',undefined,'word-input');word.scope='row';
@@ -48,11 +50,13 @@ function render(){
     word.append(roman,expected,make('small',c.id,'word-case-id'));
     tr.append(word,...tools.map(tool=>outputCell(c,index,tool)));return tr;
   }));
-  $('word-count').textContent=paginated
-    ? filtered.length?(start+1)+'–'+(start+visible.length)+' of '+filtered.length+' sentences'+(query?' · '+rows.length+' in selected category':''):'0 of '+rows.length+' sentences'
-    : (query?filtered.length+' of '+rows.length:filtered.length)+' words';
+  $('word-grid-scroll').scrollTop=0;
+  const unit=sentences?'sentences':'words';
+  $('word-count').textContent=filtered.length
+    ? (start+1)+'–'+(start+visible.length)+' of '+filtered.length+' '+unit+(query?' · '+rows.length+' in selected set':'')
+    : '0 of '+rows.length+' '+unit;
   $('word-empty').hidden=Boolean(filtered.length);
-  $('word-pagination').hidden=!paginated;
+  $('word-pagination').hidden=pages===1;
   $('word-page').textContent='Page '+(page+1)+' of '+pages;
   $('word-previous').disabled=page===0;$('word-next').disabled=page===pages-1;
 }
