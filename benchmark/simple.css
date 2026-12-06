@@ -138,7 +138,7 @@ summary { cursor: pointer; user-select: none; }
 .benchmark-invite { margin: 18px 0; padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); background: var(--field); }
 .benchmark-invite h2 { margin: 0; font-size: 19px; font-weight: 600; font-synthesis: weight; }
 .benchmark-invite p { max-width: 65ch; margin: 6px 0 13px; color: var(--muted); font-size: 14px; }
-.benchmark-invite-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+.benchmark-invite-links { display: grid; justify-items: start; gap: 8px; font-size: 14px; }
 .benchmark-invite-links a:first-child { font-weight: 600; font-synthesis: weight; }
 .disclosure { margin-top: 14px; padding: 0 24px; background: var(--surface); scroll-margin-top: 20px; }
 .disclosure > summary { display: flex; justify-content: space-between; gap: 10px; padding: 20px 0; font-size: 14px; font-weight: 400; list-style: none; }
