@@ -1,0 +1,222 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/nepalipi/fonts/dm-sans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  src: url('/nepalipi/fonts/noto-devanagari.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
+  --guide-tint: color-mix(in srgb, var(--accent) 6%, var(--page));
+  --guide-edge: color-mix(in srgb, var(--accent) 18%, var(--page));
+  --guide-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  background: var(--page);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.65; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.guide-container { width: min(1056px, calc(100% - 48px)); margin-inline: auto; }
+.guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  border-bottom: 1px solid var(--line);
+}
+.guide-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -.05em;
+  text-decoration: none;
+}
+.guide-brand span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--guide-tint);
+  color: var(--accent);
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.guide-results-link { font-size: 14px; text-decoration: none; }
+.guide-results-link:hover { text-decoration: underline; }
+
+.guide-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  align-items: center;
+  gap: 36px;
+  margin-block: 26px 36px;
+  padding: clamp(24px, 5vw, 52px);
+  border: 1px solid var(--guide-edge);
+  border-radius: 22px;
+  background: var(--guide-tint);
+}
+.guide-intro h1 {
+  margin: 0;
+  font-size: clamp(34px, 5.2vw, 60px);
+  font-weight: 650;
+  letter-spacing: -.065em;
+  line-height: 1.05;
+}
+.guide-intro p {
+  max-width: 46ch;
+  margin: 16px 0 23px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.5vw, 18px);
+}
+.guide-counts {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 6px 0 6px 26px;
+  border-left: 1px solid var(--guide-edge);
+}
+.guide-counts div { display: flex; flex-direction: column-reverse; gap: 3px; }
+.guide-counts dt { color: var(--muted); font-size: 13px; }
+.guide-counts dd {
+  margin: 0;
+  color: var(--accent);
+  font-size: 29px;
+  font-weight: 650;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.guide-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.guide-button:hover { background: color-mix(in srgb, var(--accent) 90%, var(--text)); }
+
+.guide-layout { display: grid; grid-template-columns: 170px minmax(0, 756px); gap: 36px; }
+.guide-navigation {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  align-self: start;
+  padding: 4px 16px 4px 0;
+  border-right: 1px solid var(--line);
+}
+.guide-navigation a {
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+.guide-navigation a:hover { background: var(--guide-tint); color: var(--accent); }
+.guide-content section { scroll-margin-block-start: 24px; }
+.guide-content section + section {
+  margin-top: 37px;
+  padding-top: 31px;
+  border-top: 1px solid var(--line);
+}
+.guide-content h2 {
+  margin: 0 0 11px;
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.guide-content p { margin: 0 0 16px; }
+.guide-content :not(pre) > code {
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--guide-tint);
+  font: .85em var(--guide-mono);
+  overflow-wrap: anywhere;
+}
+
+.guide-command { margin: 0 0 19px; }
+.guide-command h3 { margin: 0 0 7px; font-size: 14px; font-weight: 650; }
+.guide-command p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.guide-command pre {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: #272331;
+  color: #f4effa;
+  font: 13px/1.7 var(--guide-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guide-command code { font: inherit; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+
+.guide-content .guide-submit {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--guide-edge);
+  border-radius: 16px;
+  background: var(--guide-tint);
+}
+.guide-submit ul { margin: 0 0 20px; padding-left: 20px; }
+.guide-submit li + li { margin-top: 5px; }
+.guide-content .guide-review { margin: 15px 0 0; color: var(--muted); font-size: 14px; }
+.guide-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 36px;
+  padding-block: 19px 30px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.guide-footer a { color: var(--muted); }
+.guide-footer a:hover { color: var(--accent); }
+
+@media (max-width: 680px) {
+  .guide-container { width: calc(100% - 32px); }
+  .guide-header { min-height: 60px; }
+  .guide-brand { font-size: 20px; }
+  .guide-results-link { font-size: 13px; }
+  .guide-intro { grid-template-columns: 1fr; gap: 22px; margin-block: 18px 22px; border-radius: 16px; }
+  .guide-counts {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 15px 0 0;
+    border: 0;
+    border-top: 1px solid var(--guide-edge);
+  }
+  .guide-counts dd { font-size: 23px; }
+  .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+  .guide-navigation {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 0 0 7px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .guide-navigation a { padding-inline: 5px; }
+  .guide-command pre { padding: 12px; font-size: 12px; }
+}
