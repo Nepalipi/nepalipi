@@ -23,10 +23,10 @@
   <meta name="twitter:image:alt" content="First-suggestion accuracy on 4,092 public words. TransliterationLM Full 67.18%, Tiny 63.61%, NepType All Nepali 63.17%, Mixed 55.89%, Nepalipi 54.08%, Google Input Tools 34.31%, Quillpad 33.33%.">
   <link rel="icon" href="/nepalipi/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/nepalipi/theme.css">
-  <link rel="stylesheet" href="/nepalipi/benchmark/simple.css">
+  <link rel="stylesheet" href="/nepalipi/benchmark/simple.css?v=filters-20261208">
   <link rel="stylesheet" href="/nepalipi/benchmark/select.css">
   <link rel="stylesheet" href="/nepalipi/benchmark/appearance.css">
-  <script type="module" src="/nepalipi/benchmark/source-comparison.js?v=verified-dates-20261207"></script>
+  <script type="module" src="/nepalipi/benchmark/source-comparison.js?v=filters-20261208"></script>
   <script type="module" src="/nepalipi/benchmark/sticky-headers.js"></script>
   <script type="module" src="/nepalipi/benchmark/theme.js"></script>
 </head>
@@ -43,9 +43,7 @@
     <div class="panel-heading"><h2 id="scores-heading">Aggregate scores</h2><span id="score-direction">Higher match rates are better</span></div>
     <div class="comparison-toolbar" role="group" aria-label="Score filters" inert>
       <label><span>Test set</span><select id="comparison-set"><button type="button"><selectedcontent></selectedcontent></button><option value="balanced-2000">Balanced public sample · 2000 words</option><option value="public-full">Public union: test + 7 validation names · 4092 words</option><option value="frequent-2000">Frequent-word corpus · 2000 words</option><option value="entities-2000">Named entities: test + 7 validation inputs · 2000 words</option><option value="long-sentences">Long everyday sentences · 120 sentences</option></select></label>
-      <label>Category<select id="comparison-category"><button type="button"><selectedcontent></selectedcontent></button><option value="all">Full test set</option></select></label>
       <label id="ranking-filter">Score ranking<select id="comparison-metric"><button type="button"><selectedcontent></selectedcontent></button><option value="first">First match</option><option value="withinThree">Within three</option><option value="withinFive">Within five</option><option value="cer">Character error</option></select></label>
-      <label class="checkbox-label"><input id="comparison-history" type="checkbox"> Include older versions</label>
     </div>
     <p id="comparison-scope" hidden></p>
     <p id="benchmark-status" class="benchmark-status" role="status" hidden></p>

@@ -53,7 +53,7 @@ for(const set of suites){
   }
 }
 const withinThree=compact?null:(await import('./within-three-2.4.8-v1.js')).default;
-const providers=()=>(suite().providers??data.providers).filter(p=>!compact||$('comparison-history').checked||!['previous','writer-2.2'].includes(p.id)).map(p=>p.id==='current'?{...p,label:'Nepalipi'}:p);
+const providers=()=>(suite().providers??data.providers).filter(p=>!compact||!['previous','writer-2.2'].includes(p.id)).map(p=>p.id==='current'?{...p,label:'Nepalipi'}:p);
 const make=(tag,text,className)=>{
   const el=document.createElement(tag);
   if(text!==undefined)el.textContent=text;
@@ -64,15 +64,6 @@ const percent=value=>(value*100).toFixed(2)+'%';
 const timestamp=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Stockholm',timeZoneName:'short'}).format(new Date(value));
 const observedRange=o=>o.observedAt?timestamp(o.observedAt)+(o.observedUntil&&o.observedUntil!==o.observedAt?' – '+timestamp(o.observedUntil):''):'Not captured';
 const suite=()=>suites.find(s=>s.id===$('comparison-set').value);
-const selectedCases=()=>suite().cases.filter(c=>$('comparison-category').value==='all'||c.category===$('comparison-category').value);
-const categoryLabels={
-  'AK-Freq':'Frequent words',
-  'AK-NEI':'Indian named entities',
-  'AK-NEF':'Foreign named entities',
-  'Multiple sources':'Entries from multiple sources',
-  'Wikidata':'Names from Wikidata',
-};
-const categoryLabel=category=>categoryLabels[category]??(category.charAt(0).toUpperCase()+category.slice(1));
 const title=p=>p.label+' · '+p.version;
 function options(id,values){
   const select=$(id),button=select.querySelector(':scope > button');
@@ -103,7 +94,8 @@ function renderWord(){
   }));
 }
 function renderTable(){
-  const s=suite(),category=$('comparison-category').value,metric=$('comparison-metric').value,cases=selectedCases();
+  const s=suite(),category=$('comparison-category')?.value??'all',metric=$('comparison-metric').value;
+  const cases=category==='all'?s.cases:s.cases.filter(c=>c.category===category);
   if(compact){document.body.dataset.metric=metric;document.body.dataset.kind=s.kind??'word';}
   const added=withinThree?.suites.find(set=>set.id===s.id);
   const rows=providers().map(p=>{
@@ -139,7 +131,7 @@ function renderTable(){
   const available=rows.filter(r=>r.score).length;
   const missing=rows.filter(r=>!r.score).map(r=>r.p.label);
   const missingNote=missing.length?missing.join(' / ')+' not captured for this test set.':'';
-  $('comparison-caption').textContent=compact?cases.length+(s.kind==='sentence'?' sentences · ':' words · ')+(category==='all'?'same inputs and references':categoryLabel(category)):s.label+' · '+(category==='all'?'All categories':category)+' · '+cases.length+' shared inputs';
+  $('comparison-caption').textContent=compact?cases.length+(s.kind==='sentence'?' sentences':' words')+' · same inputs and references':s.label+' · '+(category==='all'?'All categories':category)+' · '+cases.length+' shared inputs';
   $('comparison-scope').textContent=s.description+' · '+(category==='all'?'all categories':category)+'.';
   $('comparison-summary').textContent=compact?missingNote:cases.length+' identical inputs · '+available+' available sources · equal scores share ranks. '+missingNote;
   if($('source-dates'))$('source-dates').replaceChildren(...providers().map(p=>{
@@ -191,18 +183,17 @@ function selectSet(){
     const metrics=suite().kind==='sentence'?[['exact','Exact sentence'],['wer','Word error'],['cer','Character error']]:[['first','First match'],['withinThree','Within three'],['withinFive','Within five'],['cer','Character error']];
     options('comparison-metric',metrics);
     if(metrics.some(([key])=>key===previous))$('comparison-metric').value=previous;
-  }
-  options('comparison-category',[['all',compact?'Full test set':'All categories'],...suite().categories.map(c=>[c,compact?categoryLabel(c):c])]);
+  }else options('comparison-category',[['all','All categories'],...suite().categories.map(c=>[c,c])]);
   renderTable();
 }
 options('comparison-set',suites.map(s=>[s.id,s.label+' · '+s.cases.length+(s.kind==='sentence'?' sentences':' words')]));
 if(compact){
   const requested=new URLSearchParams(location.search).get('suite');
   if(suites.some(s=>s.id===requested))$('comparison-set').value=requested;
-  $('comparison-history').addEventListener('change',renderTable);
 }
 $('comparison-set').addEventListener('change',selectSet);
-for(const id of ['comparison-category','comparison-metric'])$(id).addEventListener('change',renderTable);
+$('comparison-category')?.addEventListener('change',renderTable);
+$('comparison-metric').addEventListener('change',renderTable);
 $('comparison-word')?.addEventListener('change',renderWord);
 selectSet();
 if(compact){
