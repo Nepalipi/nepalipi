@@ -6,6 +6,17 @@ const make=(tag,text,className)=>{
   if(className)el.className=className;
   return el;
 };
+export function toolName(tool){
+  const name=make('strong');
+  if(tool.website){
+    const link=make('a',tool.label);
+    link.href=tool.website;
+    name.append(link);
+  }else{
+    name.textContent=tool.label;
+  }
+  return name;
+}
 const wordPageSize=20;
 const sentencePageSize=10;
 let source,tools=[],rows=[],page=0,scope='',caseScope='';
@@ -75,7 +86,7 @@ export function setWordComparison(suite,providers,cases){
     return {c,index,search};
   });
   const header=make('tr');header.append(make('th',suite.kind==='sentence'?'Expected sentence':'Expected spelling'));
-  for(const tool of tools){const th=make('th');th.dataset.source=tool.id;th.append(make('strong',tool.label),make('small',tool.version));header.append(th);}
+  for(const tool of tools){const th=make('th');th.dataset.source=tool.id;th.append(toolName(tool),make('small',tool.methodLabel?tool.version+' · '+tool.methodLabel:tool.version));header.append(th);}
   for(const th of header.children)th.scope='col';
   $('word-grid-head').replaceChildren(header);render();
   if(firstLoad&&location.hash==='#words')requestAnimationFrame(()=>$('words').scrollIntoView({block:'start'}));
