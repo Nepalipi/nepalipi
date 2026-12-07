@@ -19,6 +19,7 @@ const [{default:data},{default:sentences},{default:nepType},{default:translitera
   throw error;
 });
 const suites=sentences?[...data.suites,sentenceSuite(sentences)]:data.suites;
+const cloudVerificationDate='7 Dec 2026';
 const published=[
   {id:'neptype',label:'NepType',version:'0.1.7',entries:nepType,website:'https://neptype.com/',
     source:'https://github.com/Nepalipi/transliteration-benchmark/issues/1',observedLabel:'Observed 6 Dec 2026',
@@ -38,8 +39,9 @@ for(const set of suites){
     for(const [method,methodLabel] of methods){
       const id=tool+'-'+entry.key+'-'+method;
       const result=sentence?entry.sentenceScores[method]:entry.wordScores[set.id];
+      const profileLabel=tool==='transliterationlm'&&entry.key==='full'?'Full':entry.label;
       set.providers.push({
-        id,label:label+' · '+entry.label,version,candidates:sentence?1:5,methodLabel,website,source,
+        id,label:label+' · '+profileLabel,version,candidates:sentence?1:5,methodLabel,website,source,
         configuration:configuration+' '+(method==='editor'?'Direct engine document API.':sentence?'Isolated-word composition.':'First five distinct suggestions scored.'),
       });
       set.observations[id]={
@@ -116,7 +118,7 @@ function renderTable(){
     if(score&&score[metric]!==last){rank=i+1;last=score[metric];}
     tr.append(make('td',score?String(rank):'—','source-rank'));
     const name=make('th');name.scope='row';
-    name.append(toolName(p),make('span',compact?(s.kind==='sentence'?(p.methodLabel?p.version+' · '+p.methodLabel:p.mode==='editor'?'Editor typing':'Word composition'):(p.kind==='External cloud snapshot'?'Saved snapshot':p.version)):p.version+' · '+(p.id==='current'?'Latest recorded engine':p.kind)));
+    name.append(toolName(p),make('span',compact?(s.kind==='sentence'?(p.methodLabel?p.version+' · '+p.methodLabel:p.mode==='editor'?'Editor typing':'Word composition'):(p.kind==='External cloud snapshot'?cloudVerificationDate:p.version)):p.version+' · '+(p.id==='current'?'Latest recorded engine':p.kind)));
     if(o.observedLabel!=='Observed '+p.version){
       const observed=make('small',o.observedLabel??(o.observedAt?'Observed '+observedRange(o):'No capture for this set'));
       if(o.observedAt){const time=make('time',observed.textContent);time.dateTime=o.observedAt;observed.replaceChildren(time);}
@@ -175,7 +177,7 @@ function renderContext(s){
   $('word-search-label').textContent=sentence?'Find a sentence':'Find a word';
   $('word-empty').textContent=sentence?'No sentences match this search.':'No words match this search.';
   $('word-note').textContent=sentence?'✓ marks a target sentence. Scroll inside the table for more rows and tools. Search filters the rows only.':'✓ marks an expected spelling. Expand a cell for alternatives. Scroll inside the table for more rows and tools. Search filters the rows only.';
-  $('source-note').textContent=sentence?'Nepalipi is measured by typing in the editor. Other rows use isolated-word composition or NepType’s document API, as labeled.':'All tools cover every word. NepType used the public cases during development. Google & Quillpad use saved responses.';
+  $('source-note').textContent=sentence?'Nepalipi is measured by typing in the editor. Other rows use isolated-word composition or NepType’s document API, as labeled.':'All tools cover every word. NepType used the public cases during development. Google and Quillpad scores were verified on '+cloudVerificationDate+'.';
   $('metric-explanation').textContent=sentence?'Exact sentence: the complete output equals a frozen target. Higher is better. Word error: word edits divided by reference words. Character error: character edits divided by reference characters. Lower errors are better; insertion errors can exceed 100%.':'First match: the first suggestion equals an expected spelling. Within three: an expected spelling appears in the first three suggestions. Within five: an expected spelling appears in the first five suggestions. Higher is better. Counts show matches / tested words.';
   $('comparison-method').textContent=sentence?'Every source uses the same fixed Roman sentences. Nepalipi is captured through the actual editor with preferences off. Word composition uses first isolated-word outputs. NepType’s document-conversion rows use its engine API. No top-three/top-five sentence ranking is claimed. Errors remain in the denominator.':'Every engine receives the same Roman input, with personal preferences off; outputs are scored against frozen corpus references. nepscript, Lekhika and Nepali Unicoder return one spelling each. Errors remain in the denominator. First/within-three/within-five use original unique candidate order. Character error uses the first output.';
   $('population-note').textContent=sentence?s.cases.length+' authored long scenarios · '+s.wordCount.toLocaleString('en-GB')+' Roman word tokens. These are diagnostics, not independently annotated traffic or a Google Translate interface comparison.':'Each word set has at least 2,000 unique inputs. The four views overlap; source splits and any added public-validation names are identified in the protocol. Scores must not be pooled. Smaller authored checks remain in the detailed diagnostics.';
