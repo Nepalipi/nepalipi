@@ -23,7 +23,7 @@ const published=[
   {id:'neptype',label:'NepType',version:'0.1.7',entries:nepType,website:'https://neptype.com/',
     source:'https://github.com/Nepalipi/transliteration-benchmark/issues/1',observedLabel:'Observed 6 Dec 2026',
     configuration:'Benchmark v1.1.0. The public sets informed development.'},
-  {id:'transliterationlm',label:'TransliterationLM',version:'Deployment snapshot',entries:transliterationLM,
+  {id:'transliterationlm',label:'TransliterationLM',version:'7 Dec 2026',entries:transliterationLM,
     website:'https://transliterationlm.pages.dev/#write',source:'https://transliterationlm.pages.dev/#write',
     observedLabel:'Observed 7 Dec 2026',
     configuration:'Benchmark v1.1.0. Deployed worker and model files pinned by SHA-256. Training exposure is unknown.'},
@@ -117,9 +117,12 @@ function renderTable(){
     tr.append(make('td',score?String(rank):'—','source-rank'));
     const name=make('th');name.scope='row';
     name.append(toolName(p),make('span',compact?(s.kind==='sentence'?(p.methodLabel?p.version+' · '+p.methodLabel:p.mode==='editor'?'Editor typing':'Word composition'):(p.kind==='External cloud snapshot'?'Saved snapshot':p.version)):p.version+' · '+(p.id==='current'?'Latest recorded engine':p.kind)));
-    const observed=make('small',o.observedLabel??(o.observedAt?'Observed '+observedRange(o):'No capture for this set'));
-    if(o.observedAt){const time=make('time',observed.textContent);time.dateTime=o.observedAt;observed.replaceChildren(time);}
-    name.append(observed);tr.append(name);
+    if(o.observedLabel!=='Observed '+p.version){
+      const observed=make('small',o.observedLabel??(o.observedAt?'Observed '+observedRange(o):'No capture for this set'));
+      if(o.observedAt){const time=make('time',observed.textContent);time.dateTime=o.observedAt;observed.replaceChildren(time);}
+      name.append(observed);
+    }
+    tr.append(name);
     if(!score){const td=make('td','Not captured','source-unavailable');td.colSpan=s.kind==='sentence'?3:compact&&metric!=='cer'?3:4;tr.append(td);return tr;}
     for(const [key,count] of s.kind==='sentence'?[['exact','exactCount'],['wer',null],['cer',null]]:[['first','firstCount'],['withinThree','withinThreeCount'],['withinFive','withinFiveCount'],['cer',null]]){
       const td=make('td');td.dataset.metric=key;
