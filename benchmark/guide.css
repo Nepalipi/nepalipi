@@ -181,18 +181,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .guide-submit ul { margin: 0 0 20px; padding-left: 20px; }
 .guide-submit li + li { margin-top: 5px; }
 .guide-content .guide-review { margin: 15px 0 0; color: var(--muted); font-size: 14px; }
-.guide-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin-top: 36px;
-  padding-block: 19px 30px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-}
-.guide-footer a { color: var(--muted); }
-.guide-footer a:hover { color: var(--accent); }
-
 @media (max-width: 680px) {
   .guide-container { width: calc(100% - 32px); }
   .guide-header { min-height: 60px; }

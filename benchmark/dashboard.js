@@ -23,11 +23,7 @@ $('probe-input').value=initial.get('probe')??'pathauchhu';
 $('probe-before').value=initial.get('before')??'';
 if($('probe-before').value)document.querySelector('.probe-context').open=true;
 for(const [key,id] of [['usage','download-usage'],['notes','download-notes'],['editor','download-editor'],['words','download-words']])$(id).href="/nepalipi"+data.downloads[key];
-const historical=new URLSearchParams(location.search);
-if(historical.has('suite')){
-  $('old-link-note').hidden=false;
-  $('old-link').href='/nepalipi/benchmark-history.html?'+historical;
-}
+$('old-link-note').hidden=!new URLSearchParams(location.search).has('suite');
 
 function updateFragment(){
   const params=new URLSearchParams();

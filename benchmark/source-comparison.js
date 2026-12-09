@@ -1,5 +1,5 @@
 // Use fixed paired populations; rank the observed metric without ownership boosts.
-import {setWordComparison, toolName} from './word-comparison.js?v=7a30a55';
+import {setWordComparison, toolMetadata, toolName} from './word-comparison.js?v=flask-20261209';
 import {sentenceSuite} from './sentence-comparison.js';
 
 const $=id=>document.getElementById(id);
@@ -42,6 +42,7 @@ for(const set of suites){
       const profileLabel=tool==='transliterationlm'&&entry.key==='full'?'Full':entry.label;
       set.providers.push({
         id,label:label+' · '+profileLabel,version,candidates:sentence?1:5,methodLabel,website,source,
+        experimental:tool==='transliterationlm',
         configuration:configuration+' '+(method==='editor'?'Direct engine document API.':sentence?'Isolated-word composition.':'First five distinct suggestions scored.'),
       });
       set.observations[id]={
@@ -53,7 +54,7 @@ for(const set of suites){
   }
 }
 const withinThree=compact?null:(await import('./within-three-2.4.8-v1.js')).default;
-const providers=()=>(suite().providers??data.providers).filter(p=>!compact||!['previous','writer-2.2'].includes(p.id)).map(p=>p.id==='current'?{...p,label:'Nepalipi'}:p);
+const providers=()=>(suite().providers??data.providers).filter(p=>!compact||!['previous','writer-2.2'].includes(p.id)).map(p=>p.id==='current'?{...p,label:'Nepalipi',experimental:compact}:p);
 const make=(tag,text,className)=>{
   const el=document.createElement(tag);
   if(text!==undefined)el.textContent=text;
@@ -110,7 +111,8 @@ function renderTable(){
     if(score&&score[metric]!==last){rank=i+1;last=score[metric];}
     tr.append(make('td',score?String(rank):'—','source-rank'));
     const name=make('th');name.scope='row';
-    name.append(toolName(p),make('span',compact?(s.kind==='sentence'?(p.methodLabel?p.version+' · '+p.methodLabel:p.mode==='editor'?'Editor typing':'Word composition'):(p.kind==='External cloud snapshot'?cloudVerificationDate:p.version)):p.version+' · '+(p.id==='current'?'Latest recorded engine':p.kind)));
+    const metadata=compact?(s.kind==='sentence'?(p.methodLabel?p.version+' · '+p.methodLabel:p.mode==='editor'?'Editor typing':'Word composition'):(p.kind==='External cloud snapshot'?cloudVerificationDate:p.version)):p.version+' · '+(p.id==='current'?'Latest recorded engine':p.kind);
+    name.append(toolName(p),toolMetadata(p,'span',metadata));
     if(o.observedLabel!=='Observed '+p.version){
       const observed=make('small',o.observedLabel??(o.observedAt?'Observed '+observedRange(o):'No capture for this set'));
       if(o.observedAt){const time=make('time',observed.textContent);time.dateTime=o.observedAt;observed.replaceChildren(time);}
@@ -157,7 +159,9 @@ function renderContext(s){
   const sentence=s.kind==='sentence',headers=document.querySelectorAll('.source-table thead th');
   $('public-word-sources').hidden=s.id!=='public-full';
   const metric=$('comparison-metric').value;
-  $('score-direction').textContent=['cer','wer'].includes(metric)?'Lower error rates are better':'Higher match rates are better';
+  $('score-direction').textContent=['cer','wer'].includes(metric)
+    ? 'Lower error rates are better'
+    : sentence ? 'More exact sentence matches are better' : 'Higher match rates are better';
   const keys=sentence?['exact','wer','cer']:['first','withinThree','withinFive','cer'];
   headers.forEach((header,i)=>{
     header.removeAttribute('aria-sort');
@@ -168,11 +172,11 @@ function renderContext(s){
   $('words').textContent=sentence?'Sentence by sentence':'Word by word';
   $('word-search-label').textContent=sentence?'Find a sentence':'Find a word';
   $('word-empty').textContent=sentence?'No sentences match this search.':'No words match this search.';
-  $('word-note').textContent=sentence?'✓ marks a target sentence. Scroll inside the table for more rows and tools. Search filters the rows only.':'✓ marks an expected spelling. Expand a cell for alternatives. Scroll inside the table for more rows and tools. Search filters the rows only.';
-  $('source-note').textContent=sentence?'Nepalipi is measured by typing in the editor. Other rows use isolated-word composition or NepType’s document API, as labeled.':'All tools cover every word. NepType used the public cases during development. Google and Quillpad scores were verified on '+cloudVerificationDate+'.';
-  $('metric-explanation').textContent=sentence?'Exact sentence: the complete output equals a frozen target. Higher is better. Word error: word edits divided by reference words. Character error: character edits divided by reference characters. Lower errors are better; insertion errors can exceed 100%.':'First match: the first suggestion equals an expected spelling. Within three: an expected spelling appears in the first three suggestions. Within five: an expected spelling appears in the first five suggestions. Higher is better. Counts show matches / tested words.';
-  $('comparison-method').textContent=sentence?'Every source uses the same fixed Roman sentences. Nepalipi is captured through the actual editor with preferences off. Word composition uses first isolated-word outputs. NepType’s document-conversion rows use its engine API. No top-three/top-five sentence ranking is claimed. Errors remain in the denominator.':'Every engine receives the same Roman input, with personal preferences off; outputs are scored against frozen corpus references. nepscript, Lekhika and Nepali Unicoder return one spelling each. Errors remain in the denominator. First/within-three/within-five use original unique candidate order. Character error uses the first output.';
-  $('population-note').textContent=sentence?s.cases.length+' authored long scenarios · '+s.wordCount.toLocaleString('en-GB')+' Roman word tokens. These are diagnostics, not independently annotated traffic or a Google Translate interface comparison.':'Each word set has at least 2,000 unique inputs. The four views overlap; source splits and any added public-validation names are identified in the protocol. Scores must not be pooled. Smaller authored checks remain in the detailed diagnostics.';
+  $('word-note').textContent=sentence?'A ✓ means the output matched an expected sentence. Scroll inside the table to see more results. Searching leaves the scores above as they are.':'A ✓ means the suggestion matched an expected spelling. Expand a cell to see other suggestions. Scroll inside the table to see more results. Searching leaves the scores above as they are.';
+  $('source-note').hidden=!sentence;
+  $('metric-explanation').textContent=sentence?'Exact sentence counts a match when the full output equals a fixed reference. Higher is better. Word and character error divide the edits by the number of words or characters in the reference. Lower is better, and extra words or characters in the output can push the rate above 100%.':'First match checks the top suggestion. Within three and Within five check whether an expected spelling appears in the first three or five suggestions. Higher match rates are better. The count under each score shows how many of the tested words matched.';
+  $('comparison-method').textContent=sentence?'We give each tool the same Romanized sentences. For Nepalipi, we type into the editor with personal preferences off. For word composition, we join each word’s first suggestion. NepType’s document rows use its engine API. We score one output per sentence and count failures in the total.':'We give every engine the same Roman input and match its suggestions against fixed corpus spellings, with personal preferences off. nepscript, Lekhika and Nepali Unicoder each return one spelling. We count failures in the total and score distinct suggestions in the order the tool returns them. Character error uses the first suggestion.';
+  $('population-note').textContent=sentence?'The benchmark authors wrote and reviewed these '+s.cases.length+' long examples, with '+s.wordCount.toLocaleString('en-GB')+' Roman word tokens in all. Google’s results come from per-word requests to Google Input Tools.':'Each word set has at least 2,000 unique inputs. The four sets share some inputs, so report their scores separately. The protocol lists the source splits and any added validation names. The detailed benchmark has smaller sets we wrote to check specific behavior.';
   const stem=sentence?'long-sentences-2.4.8-v2':'large-comparison-2.4.8-v2';
   $('results-json').href='/nepalipi/benchmark/'+stem+'.json';$('scores-csv').href='/nepalipi/benchmark/'+stem+'.csv';
   document.querySelector('.source-table').setAttribute('aria-label',sentence?'Long sentence comparison':'Word suggestion comparison');

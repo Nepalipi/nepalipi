@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="en" data-theme="paper">
 <head>
+  <script src="/nepalipi/theme.js?v=site-theme-20261209"></script>
+  <meta name="theme-color" content="#ffffff">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Score your Nepali transliteration tool on 4,092 word inputs and 120 sentences, then share a reproducible result.">
-  <title>Benchmark your tool · Nepalipi</title>
+  <meta name="description" content="Test your Nepali keyboard app, browser typing tool, or experimental engine on 4,092 word inputs and 120 sentences.">
+  <title>Benchmark your Nepali transliteration tool · Nepalipi</title>
   <link rel="canonical" href="https://nepalipi.github.io/benchmark-guide.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nepalipi">
-  <meta property="og:title" content="Benchmark your tool · Nepalipi">
-  <meta property="og:description" content="Score your Nepali transliteration tool on 4,092 word inputs and 120 sentences, then share a reproducible result.">
+  <meta property="og:title" content="Benchmark your Nepali transliteration tool · Nepalipi">
+  <meta property="og:description" content="Test your Nepali keyboard app, browser typing tool, or experimental engine on 4,092 word inputs and 120 sentences.">
   <meta property="og:url" content="https://nepalipi.github.io/benchmark-guide.html">
   <meta property="og:image" content="https://nepalipi.github.io/social/benchmark-guide.png">
   <meta property="og:image:type" content="image/png">
@@ -17,24 +19,26 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nepalipi benchmark guide with 4,092 word inputs and 120 sentences.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Benchmark your tool · Nepalipi">
-  <meta name="twitter:description" content="Score your Nepali transliteration tool on 4,092 word inputs and 120 sentences, then share a reproducible result.">
+  <meta name="twitter:title" content="Benchmark your Nepali transliteration tool · Nepalipi">
+  <meta name="twitter:description" content="Test your Nepali keyboard app, browser typing tool, or experimental engine on 4,092 word inputs and 120 sentences.">
   <meta name="twitter:image" content="https://nepalipi.github.io/social/benchmark-guide.png">
   <meta name="twitter:image:alt" content="Nepalipi benchmark guide with 4,092 word inputs and 120 sentences.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./theme.css">
-  <link rel="stylesheet" href="./benchmark/guide.css">
+  <link rel="stylesheet" href="./benchmark/guide.css?v=site-theme-20261209">
+  <link rel="stylesheet" href="/nepalipi/appearance.css?v=site-theme-20261209">
+  <link rel="stylesheet" href="/nepalipi/site-footer.css?v=20261209">
 </head>
 <body>
   <header class="guide-header guide-container">
     <a class="guide-brand" href="./index.html"><span lang="ne" aria-hidden="true">ने</span>nepalipi</a>
-    <a class="guide-results-link" href="./benchmark.html">Benchmark results <span aria-hidden="true">↗</span></a>
+    <div class="site-header-actions"><select class="appearance" aria-label="Site appearance" disabled><option value="system" selected>System</option><option value="paper">Light</option><option value="ink">Dark</option></select><a class="guide-results-link" href="./benchmark.html">Benchmark results <span aria-hidden="true">↗</span></a></div>
   </header>
   <main class="guide-container">
     <div class="guide-intro">
       <div>
-        <h1>Benchmark your tool</h1>
-        <p>Run your Roman-to-Nepali tool on the same inputs and references as Nepalipi, then share a reproducible result.</p>
+        <h1>Benchmark your Nepali transliteration tool</h1>
+        <p>Whether you’re building a Nepali keyboard app, a browser typing tool, or an experimental transliteration engine, you can test it on the same word and sentence sets as Nepalipi. Share your predictions and scores so others can reproduce your results.</p>
         <a class="guide-button" href="https://github.com/Nepalipi/transliteration-benchmark/releases/tag/v1.1.0">Get the benchmark <span aria-hidden="true">↗</span></a>
       </div>
       <dl class="guide-counts">
@@ -51,32 +55,32 @@
       <div class="guide-content">
         <section id="words" aria-labelledby="word-heading">
           <h2 id="word-heading">Run the word benchmark</h2>
-          <p>Use Node.js 22 or later. Clone the pinned release to get the four word sets, the long-sentence set, and both offline scorers.</p>
+          <p>You’ll need Node.js 22 or later. This release includes four word sets, one long-sentence set, and the scripts to score both offline.</p>
           <div class="guide-command">
             <h3>Clone v1.1.0</h3>
             <pre><code>git clone --branch v1.1.0 https://github.com/Nepalipi/transliteration-benchmark.git
 cd transliteration-benchmark</code></pre>
           </div>
-          <p>In <code>examples/adapter.mjs</code>, replace the demo function with a call to your tool. Turn off spelling preferences and return spellings in ranked order. Use <code>[]</code> for failures or empty responses, and keep a separate error log.</p>
+          <p>Open <code>examples/adapter.mjs</code> and replace the demo function with a call to your tool. Turn off spelling preferences and return suggestions in the order your tool ranks them. Return <code>[]</code> if a request fails or comes back empty, and log any errors separately.</p>
           <div class="guide-command">
             <h3>Capture and score predictions</h3>
             <pre><code>node examples/adapter.mjs &gt; predictions.json
 node score.mjs predictions.json --tool "My tool" --tool-version "1.2.0" &gt; report.json</code></pre>
           </div>
-          <p>Include all 4,092 case IDs. The report gives first-choice, within-three, within-five, and character error rates. The sets overlap, so report each one separately.</p>
+          <p>Include all 4,092 case IDs. The report shows how often an accepted spelling appears first, in the first three, or in the first five suggestions. It also gives the character error rate. The sets share some inputs, so report each set separately.</p>
           <p class="guide-links"><a href="https://github.com/Nepalipi/transliteration-benchmark/blob/v1.1.0/README.md#run-the-word-benchmark">Word input and prediction formats</a></p>
         </section>
         <section id="sentences" aria-labelledby="sentence-heading">
           <h2 id="sentence-heading">Run the long-sentence benchmark</h2>
-          <p>The 120 cases in <code>data/sentence-cases.json</code> measure exact matches, word error, and character error. Use the same mode when comparing runs.</p>
+          <p>Use the 120 cases in <code>data/sentence-cases.json</code> to measure exact matches, word error, and character error. Choose the same mode for every run you want to compare.</p>
           <div class="guide-command">
             <h3>Editor typing</h3>
-            <p>Capture the final text after typing each sentence through your editor.</p>
+            <p>Type each sentence in your editor and save the text it produces.</p>
             <pre><code>node score-sentences.mjs sentence-predictions.json --mode editor &gt; sentence-report.json</code></pre>
           </div>
           <div class="guide-command">
             <h3>Word composition</h3>
-            <p>Supply ranked word suggestions for the scorer to assemble into sentences.</p>
+            <p>Give the scorer your ranked word suggestions. It builds each sentence from the first suggestions.</p>
             <pre><code>node score-sentences.mjs token-predictions.json --mode word-composition &gt; composition-report.json</code></pre>
           </div>
           <p class="guide-links">
@@ -86,23 +90,39 @@ node score.mjs predictions.json --tool "My tool" --tool-version "1.2.0" &gt; rep
         </section>
         <section id="submit" class="guide-submit" aria-labelledby="submit-heading">
           <h2 id="submit-heading">Submit a benchmark result</h2>
-          <p>Share these details in a GitHub issue so someone else can reproduce your run.</p>
+          <p>Open a GitHub issue with enough detail for someone else to run the same test.</p>
           <ul>
-            <li>Tool name, version and project link, benchmark tag, settings, and run date.</li>
+            <li>Your tool’s name, version, and project link, plus the benchmark tag, settings, and date you ran it.</li>
             <li>Test sets and, for sentences, the mode you used.</li>
             <li>Raw predictions, the JSON report, and the command or script you ran. Link to the files or attach a ZIP.</li>
-            <li>Failures or limitations. If you tuned on these inputs, describe the run as a regression check.</li>
+            <li>Any failures or limits you ran into. If you used these inputs to tune your tool, call the run a regression check.</li>
           </ul>
           <a class="guide-button" href="https://github.com/Nepalipi/transliteration-benchmark/issues/new?title=Benchmark%20result%20for%20%5Btool%20and%20version%5D&amp;body=%23%23%23%20Tool%20and%20run%0A%0A-%20Tool%2C%20version%2C%20and%20project%20link%3A%0A-%20Benchmark%20tag%3A%0A-%20Test%20sets%20and%20sentence%20mode%20(if%20applicable)%3A%0A-%20Settings%20and%20run%20date%3A%0A%0A%23%23%23%20Reproduce%20the%20result%0A%0A-%20Link%20to%20the%20raw%20predictions%20and%20scorer%20report%2C%20or%20attach%20a%20ZIP%3A%0A-%20Command%20or%20script%20used%20to%20collect%20and%20score%20predictions%3A%0A-%20Failures%20or%20limitations%3A%0A">Open a result issue <span aria-hidden="true">↗</span></a>
           <p class="guide-review">Submissions go through review before appearing in the <a href="./benchmark.html">public comparison</a>. Use <a href="https://github.com/Nepalipi/transliteration-benchmark/pulls">pull requests</a> for changes to the scorer, examples, or docs.</p>
         </section>
       </div>
     </div>
-    <footer class="guide-footer">
-      <a href="https://github.com/Nepalipi/transliteration-benchmark">Benchmark data &amp; scorer</a>
-      <a href="https://github.com/Nepalipi/nepalipi.github.io">Website source</a>
-      <a href="https://github.com/Nepalipi/nepalipi">Typing SDK</a>
-    </footer>
   </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a class="site-footer-brand" href="/nepalipi/"><span class="site-footer-mark" lang="ne" aria-hidden="true">ने</span>nepalipi</a>
+      <nav aria-labelledby="footer-explore">
+        <p id="footer-explore">Explore</p>
+        <ul>
+          <li><a href="/nepalipi/">Playground</a></li>
+          <li><a href="/nepalipi/benchmark.html">Benchmark</a></li>
+          <li><a href="/nepalipi/benchmark-guide.html" aria-current="page">Benchmark guide</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-project">
+        <p id="footer-project">Project</p>
+        <ul>
+          <li><a href="https://github.com/Nepalipi/nepalipi.github.io">Website source</a></li>
+          <li><a href="https://github.com/Nepalipi/nepalipi">Typing SDK</a></li>
+          <li><a href="https://github.com/Nepalipi/transliteration-benchmark">Benchmark data &amp; scorer</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
