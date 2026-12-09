@@ -4,10 +4,11 @@ import {sentenceSuite} from './sentence-comparison.js';
 
 const $=id=>document.getElementById(id);
 const compact=document.body.dataset.comparison==='compact';
-const [{default:data},{default:sentences},{default:nepType},{default:transliterationLM}]=await Promise.all([
+const [{default:data},{default:sentences},{default:nepType017},{default:nepType018},{default:transliterationLM}]=await Promise.all([
   import(compact?'./large-comparison-2.4.8-v2.js':'./source-comparison-2.4.8-v2.js'),
   compact?import('./long-sentences-2.4.8-v2.js'):Promise.resolve({default:null}),
   compact?import('./neptype-0.1.7-v1.js'):Promise.resolve({default:[]}),
+  compact?import('./neptype-0.1.8-v1.js'):Promise.resolve({default:[]}),
   compact?import('./transliterationlm-v1.js'):Promise.resolve({default:[]})
 ]).catch(error=>{
   const status=$('benchmark-status');
@@ -21,9 +22,12 @@ const [{default:data},{default:sentences},{default:nepType},{default:translitera
 const suites=sentences?[...data.suites,sentenceSuite(sentences)]:data.suites;
 const cloudVerificationDate='7 Dec 2026';
 const published=[
-  {id:'neptype',label:'NepType',version:'0.1.7',entries:nepType,website:'https://neptype.com/',
+  {id:'neptype',label:'NepType',version:'0.1.7',entries:nepType017,website:'https://neptype.com/',
     source:'https://github.com/Nepalipi/transliteration-benchmark/issues/1',observedLabel:'Observed 6 Dec 2026',
-    configuration:'Benchmark v1.1.0. The public sets informed development.'},
+    configuration:'Benchmark v1.1.0. The public sets informed development. The packed dictionary includes benchmark reference spellings.'},
+  {id:'neptype-018',label:'NepType',version:'0.1.8',entries:nepType018,website:'https://neptype.com/',
+    source:'https://github.com/Nepalipi/transliteration-benchmark/issues/2',observedLabel:'Observed 8 Dec 2026',
+    configuration:'Benchmark v1.1.0. The public sets informed development. The engine used its full dictionary, which contains all 3,951 benchmark reference spellings.'},
   {id:'transliterationlm',label:'TransliterationLM',version:'7 Dec 2026',entries:transliterationLM,
     profileLabels:{full:'Full',tiny:'Tiny'},
     website:'https://transliterationlm.pages.dev/#write',source:'https://transliterationlm.pages.dev/#write',
