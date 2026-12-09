@@ -36,7 +36,7 @@ button:disabled { cursor: wait; opacity: .6; }
 .dashboard-hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; padding: 36px 0 30px; }
 .overline { margin: 0 0 12px; color: var(--muted); font-size: 9px; font-weight: 400; letter-spacing: 1.2px; }
 h1 { margin: 0 0 14px; font-size: 42px; line-height: 1.18; letter-spacing: -1.5px; font-weight: 400; }
-.hero-description { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.hero-description { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; text-wrap: balance; }
 .engine-stamp { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 24px; }
 .engine-stamp > div > span { display: block; color: var(--muted); font-size: 9px; letter-spacing: .5px; white-space: nowrap; }
 .engine-stamp strong { display: block; margin: 5px 0; font-size: 24px; font-weight: 400; font-variant-numeric: tabular-nums; }

@@ -75,7 +75,7 @@ h1 { font: 700 clamp(42px, 6.4vw, 84px)/1.05 DM, sans-serif; letter-spacing: -.0
 h1 span { color: var(--hero-accent); }
 h1 [lang=ne] { color: inherit; font-family: Nepali, sans-serif; letter-spacing: 0; }
 .intro p { max-width: 485px; margin: 0 auto; color: var(--muted); font-size: 16px; line-height: 1.65; text-wrap: pretty; }
-.intro .hero-benchmark { max-width: 620px; margin-top: 14px; font-size: 14px; }
+.intro .hero-benchmark { max-width: 620px; margin-top: 14px; font-size: 14px; text-wrap: balance; }
 .hero-benchmark a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .install-command { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 4px 4px 4px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); }
 .install-command code { font: 13px/1.5 'SFMono-Regular', Consolas, monospace; white-space: nowrap; }

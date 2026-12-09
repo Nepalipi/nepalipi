@@ -51,6 +51,7 @@
   line-height: 1.05;
   letter-spacing: -.06em;
   font-synthesis: weight;
+  text-wrap: balance;
 }
 
 :is(.page-heading, .dashboard-hero) h1 span {
@@ -61,7 +62,7 @@
   max-width: 640px;
   margin-inline: auto;
   font-size: 16px;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .freshness {

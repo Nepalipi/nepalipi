@@ -25,6 +25,7 @@ const published=[
     source:'https://github.com/Nepalipi/transliteration-benchmark/issues/1',observedLabel:'Observed 6 Dec 2026',
     configuration:'Benchmark v1.1.0. The public sets informed development.'},
   {id:'transliterationlm',label:'TransliterationLM',version:'7 Dec 2026',entries:transliterationLM,
+    profileLabels:{full:'Full',tiny:'Tiny'},
     website:'https://transliterationlm.pages.dev/#write',source:'https://transliterationlm.pages.dev/#write',
     observedLabel:'Observed 7 Dec 2026',
     configuration:'Benchmark v1.1.0. Deployed worker and model files pinned by SHA-256. Training exposure is unknown.'},
@@ -33,13 +34,13 @@ for(const set of suites){
   if(!compact)break;
   const sentence=set.kind==='sentence';
   set.providers=[...(set.providers??data.providers)];
-  for(const {id:tool,label,version,entries,website,source,observedLabel,configuration} of published)for(const entry of entries){
+  for(const {id:tool,label,version,entries,profileLabels,website,source,observedLabel,configuration} of published)for(const entry of entries){
     const methods=sentence?Object.keys(entry.sentenceScores).map(method=>
       [method,method==='editor'?'Engine document conversion':'Word composition']):[['words','']];
     for(const [method,methodLabel] of methods){
       const id=tool+'-'+entry.key+'-'+method;
       const result=sentence?entry.sentenceScores[method]:entry.wordScores[set.id];
-      const profileLabel=tool==='transliterationlm'&&entry.key==='full'?'Full':entry.label;
+      const profileLabel=profileLabels?.[entry.key]??entry.label;
       set.providers.push({
         id,label:label+' · '+profileLabel,version,candidates:sentence?1:5,methodLabel,website,source,
         experimental:tool==='transliterationlm',
